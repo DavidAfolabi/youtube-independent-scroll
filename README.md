@@ -26,7 +26,7 @@ Read comments, browse recommendations, and watch the video — all at the same t
 
 ## How to Use
 
-1. Navigate to any YouTube video (e.g., `https://www.youtube.com/watch?v=...`).
+1. Navigate to any YouTube video. https://www.youtube.com/
 2. You will see a new floating toggle button in the bottom right corner of the screen.
 3. **Click the button** or press **`Ctrl+Shift+Y`** to cycle between modes:
    - **Grey (Off):** Default YouTube.
