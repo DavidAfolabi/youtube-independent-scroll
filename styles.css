@@ -1,0 +1,391 @@
+/* ============================================================
+   YouTube Independent Scroll v1.2 — Injected Styles
+   Mode 1 (SPLIT) scoped under .yt-independent-scroll-active
+   Mode 2 (SWAP)  scoped under .yt-independent-scroll-swap
+   ============================================================ */
+
+/* --- Lock the page to viewport height (both modes) --- */
+.yt-independent-scroll-active,
+.yt-independent-scroll-active body {
+  overflow: hidden !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+}
+
+.yt-independent-scroll-active ytd-app {
+  height: 100vh !important;
+  overflow: hidden !important;
+}
+
+.yt-independent-scroll-active ytd-page-manager {
+  height: calc(100vh - 56px) !important;
+  overflow: hidden !important;
+  margin-top: 56px !important;
+}
+
+/* --- Two-column flex container --- */
+.yt-independent-scroll-active ytd-watch-flexy #columns {
+  height: 100% !important;
+  max-height: calc(100vh - 56px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: row !important;
+  position: relative !important;
+}
+
+/* --- Left Column (Independent Scroll) --- */
+.yt-independent-scroll-active ytd-watch-flexy #primary {
+  height: calc(100vh - 56px) !important;
+  max-height: calc(100vh - 56px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  flex: 1 1 0% !important;
+  padding-bottom: 60px !important;
+  min-width: 0 !important;
+}
+
+.yt-independent-scroll-active ytd-watch-flexy #primary-inner {
+  height: auto !important;
+  min-height: 100% !important;
+}
+
+/* Override YouTube's native minimum constraints */
+.yt-independent-scroll-active ytd-watch-flexy {
+  --ytd-watch-flexy-min-player-width: 0px !important;
+  --ytd-watch-flexy-min-player-height: 0px !important;
+}
+
+/* Force the video player to fill available width of #primary */
+.yt-independent-scroll-active #player-container-outer,
+.yt-independent-scroll-active #movie_player {
+  max-width: 100% !important;
+}
+
+/* Ensure metadata and description do not force a minimum width */
+.yt-independent-scroll-active #below,
+.yt-independent-scroll-active ytd-watch-metadata,
+.yt-independent-scroll-active #description {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+/* --- Right Column (Independent Scroll) --- */
+.yt-independent-scroll-active ytd-watch-flexy #secondary {
+  height: calc(100vh - 56px) !important;
+  max-height: calc(100vh - 56px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  position: sticky !important;
+  top: 56px !important;
+  flex: 0 0 auto !important;
+  padding-bottom: 60px !important;
+  min-width: 200px !important;
+}
+
+.yt-independent-scroll-active ytd-watch-flexy #secondary-inner {
+  height: auto !important;
+  min-height: 100% !important;
+  position: relative !important;
+}
+
+/* --- Theater Mode --- */
+.yt-independent-scroll-active ytd-watch-flexy[theater] #primary {
+  height: calc(100vh - 56px) !important;
+  overflow-y: auto !important;
+}
+
+.yt-independent-scroll-active ytd-watch-flexy[theater] #secondary {
+  height: calc(100vh - 56px) !important;
+  overflow-y: auto !important;
+}
+
+/* --- Custom Scrollbar Styling (Dark Theme) --- */
+.yt-independent-scroll-active #primary::-webkit-scrollbar,
+.yt-independent-scroll-active #secondary::-webkit-scrollbar {
+  width: 8px;
+}
+
+.yt-independent-scroll-active #primary::-webkit-scrollbar-track,
+.yt-independent-scroll-active #secondary::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.yt-independent-scroll-active #primary::-webkit-scrollbar-thumb,
+.yt-independent-scroll-active #secondary::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.yt-independent-scroll-active #primary::-webkit-scrollbar-thumb:hover,
+.yt-independent-scroll-active #secondary::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+  background-clip: padding-box;
+}
+
+/* ============================================================
+   Swap Mode (Mode 2) — Additional styles
+   Comments are in #secondary, related videos are in #primary
+   ============================================================ */
+
+/* Give the comments section in the sidebar proper spacing */
+.yt-independent-scroll-swap #secondary #comments {
+  padding: 8px 12px !important;
+}
+
+/* Make sure related videos in primary lay out properly */
+.yt-independent-scroll-swap #primary #related {
+  padding-top: 12px !important;
+}
+
+/* Swap mode indicator — subtle purple left border on secondary */
+.yt-independent-scroll-swap #secondary {
+  border-left: 2px solid rgba(109, 40, 217, 0.4) !important;
+}
+
+/* ============================================================
+   Draggable Divider Between Panels
+   ============================================================ */
+.yt-is-divider {
+  position: relative;
+  z-index: 100;
+  width: 6px;
+  cursor: col-resize;
+  background: transparent;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  user-select: none;
+}
+
+.yt-is-divider:hover,
+.yt-is-divider.yt-is-divider-dragging {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.yt-is-divider::before {
+  content: '';
+  width: 2px;
+  height: 40px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: all 0.2s ease;
+}
+
+.yt-is-divider:hover::before,
+.yt-is-divider.yt-is-divider-dragging::before {
+  height: 60px;
+  background: rgba(255, 255, 255, 0.4);
+  width: 3px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.yt-is-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  right: -4px;
+  cursor: col-resize;
+}
+
+.yt-is-divider-active-drag,
+.yt-is-divider-active-drag * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: col-resize !important;
+}
+
+.yt-is-divider-reset-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(28, 28, 28, 0.95);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-weight: 500;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yt-is-divider-reset-toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ============================================================
+   Floating Toggle Button — 3 States, 50% opacity, full on hover
+   ============================================================ */
+.yt-is-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 20px;
+  line-height: 1;
+  padding: 0;
+  user-select: none;
+}
+
+/* OFF state */
+.yt-is-toggle-btn.yt-is-off {
+  background: rgba(40, 40, 40, 0.85);
+  color: #aaa;
+  opacity: 0.5;
+}
+
+.yt-is-toggle-btn.yt-is-off:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* SPLIT (ON) state — red */
+.yt-is-toggle-btn.yt-is-on {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  color: #fff;
+  opacity: 0.5;
+}
+
+.yt-is-toggle-btn.yt-is-on:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(255, 68, 68, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* SWAP state — purple */
+.yt-is-toggle-btn.yt-is-swap {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #fff;
+  opacity: 0.5;
+}
+
+.yt-is-toggle-btn.yt-is-swap:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.yt-is-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Tooltip */
+.yt-is-toggle-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  background: rgba(28, 28, 28, 0.95);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: 'Roboto', Arial, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.yt-is-toggle-btn:hover::after {
+  opacity: 1;
+}
+
+/* Status indicator dot */
+.yt-is-toggle-btn::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+
+.yt-is-toggle-btn.yt-is-off::before {
+  background: #666;
+}
+
+.yt-is-toggle-btn.yt-is-on::before {
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+}
+
+.yt-is-toggle-btn.yt-is-swap::before {
+  background: #c084fc;
+  box-shadow: 0 0 6px rgba(192, 132, 252, 0.6);
+}
+
+/* ============================================================
+   Toast notification
+   ============================================================ */
+.yt-is-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: rgba(28, 28, 28, 0.95);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-weight: 500;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yt-is-toast.yt-is-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+.yt-independent-scroll-active #content.ytd-app {
+  overflow: hidden !important;
+}
+
+.yt-independent-scroll-active #masthead-container {
+  position: fixed !important;
+  top: 0 !important;
+  z-index: 2020 !important;
+}
